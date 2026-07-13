@@ -1,0 +1,165 @@
+# Personal relevance rules — tailored to David's positioning as a
+# specialist advisor on emerging technology / critical infrastructure
+# resilience, for engagement targeting: fractional CTO/CSO and retainer
+# advisory work with large corporates and government bodies.
+#
+# Matching is case-insensitive substring matching against each contact's
+# Company + Position fields only (LinkedIn's connections export has no
+# headline/bio/location field, so that's all there is to match against —
+# see the "IMPORTANT LIMITATION" note under custom.regions_geopolitics).
+#
+# This file is gitignored — it stays local, it is not pushed to the repo.
+
+categories:
+  # Other specialists/firms you'd collaborate with on a joint engagement
+  # (not the client themselves, but a peer who complements your delivery).
+  partner:
+    keywords:
+      - "systems integrator"
+      - "engineering consultancy"
+      - "cyber security consultancy"
+      - "cybersecurity consultancy"
+      - "ot security"
+      - "operational technology"
+      - "digital twin"
+      - "grid operator"
+      - "transmission system operator"
+      - "renewable energy developer"
+      - "energy consultancy"
+      - "strategy consulting"
+      - "management consulting"
+      - "independent advisor"
+      - "fractional cto"
+      - "fractional cso"
+      - "non-executive"
+    weight: 1.0
+
+  # Decision-makers / purse-string holders — people with the seniority to
+  # commission an independent advisor or fractional exec on retainer.
+  # (Kept under the "funder" tag internally — it's just a label — but
+  # here it really means "budget holder", not literal investor.)
+  funder:
+    keywords:
+      - "chief technology officer"
+      - "chief strategy officer"
+      - "chief information security officer"
+      - "chief digital officer"
+      - "chief innovation officer"
+      - "chief risk officer"
+      - "chief executive"
+      - " cto"
+      - " ciso"
+      - " cso "
+      - "board member"
+      - "non-executive director"
+      - "permanent secretary"
+      - "director general"
+      - "national security advisor"
+      - "head of procurement"
+      - "head of strategy"
+      - "vp strategy"
+      - "sovereign wealth"
+      - "government funding"
+      - "defence innovation"
+      - "defense innovation"
+      - "strategic investment fund"
+      - "innovation fund"
+    weight: 1.0
+
+  # Named subject-matter groups. Query these independently, e.g.
+  # `lcm query --category industry --tag quantum`.
+  industry:
+    data_centres:
+      keywords: ["data centre", "data center", "colocation", "hyperscale", "data centre infrastructure"]
+    ai:
+      keywords: ["artificial intelligence", "machine learning", " ai ", "ai governance", "responsible ai", "ai safety", "ai ethics", "generative ai", "large language model"]
+    critical_infrastructure:
+      keywords: ["critical infrastructure", "critical national infrastructure", " cni ", "supply chain security", "supply chain risk", "resilience", "safety-critical", "safety critical", "ics security", "scada", "industrial control systems"]
+    energy_renewables:
+      keywords: ["renewable energy", "energy transition", "clean energy", "energy security", "power generation", "grid", "smart grid", "net zero"]
+    quantum:
+      keywords: ["quantum computing", "quantum encryption", "quantum key distribution", "post-quantum cryptography", "quantum technology", "quantum communications"]
+    digital_twins:
+      keywords: ["digital twin", "digital twins", "simulation"]
+    esg_scope3:
+      keywords: ["scope 3", "scope 3 emissions", "esg", "sustainability reporting", "carbon accounting"]
+    vr_ar:
+      keywords: ["virtual reality", "augmented reality", " vr ", " ar ", "immersive technology", "extended reality", " xr "]
+
+  # Free-form keyword sets for anything not covered above.
+  custom:
+    # IMPORTANT LIMITATION: LinkedIn's connections export has no location
+    # field — matching only works when a country/region/alliance name
+    # literally appears in someone's Company or Position text (e.g.
+    # "Government of Ireland", "UK Cabinet Office", "Indo-Pacific
+    # Command"). Most relevant regional contacts won't be caught this
+    # way. Treat this group as a bonus catch, not a real geography
+    # filter — for real regional targeting, use the Search page to
+    # eyeball company names, or add notes manually to contacts.
+    regions_geopolitics:
+      keywords:
+        - "uk government"
+        - "cabinet office"
+        - "gchq"
+        - "ncsc"
+        - "government of ireland"
+        - "irish government"
+        - "european commission"
+        - " eu commission"
+        - "nato"
+        - "indo-pacific"
+        - "aukus"
+        - "quad "
+        - "caribbean"
+        - "hawaii"
+        - "brics"
+    geopolitics_tech_sovereignty:
+      keywords:
+        - "digital sovereignty"
+        - "technology sovereignty"
+        - "national security"
+        - "export control"
+        - "sanctions"
+        - "foreign interference"
+        - "5g security"
+        - "telecoms security"
+        - "critical minerals"
+        - "semiconductor supply chain"
+
+  # Topic groups used by the "who should I tag in a post about X" helper.
+  # These double as live keyword matching against whatever topic text you
+  # type in, so this list is a convenience, not a hard requirement.
+  reach_topics:
+    ai:
+      keywords: ["artificial intelligence", "machine learning", "ai governance", "responsible ai", "generative ai"]
+    quantum:
+      keywords: ["quantum computing", "quantum encryption", "quantum technology"]
+    data_centres:
+      keywords: ["data centre", "data center", "hyperscale", "colocation"]
+    critical_infrastructure:
+      keywords: ["critical infrastructure", "supply chain security", "resilience", "ics security"]
+    energy:
+      keywords: ["renewable energy", "energy transition", "energy security", "grid"]
+    geopolitics_sovereignty:
+      keywords: ["digital sovereignty", "national security", "export control", "5g security"]
+    digital_twins:
+      keywords: ["digital twin", "simulation"]
+    esg_scope3:
+      keywords: ["scope 3", "esg", "sustainability reporting"]
+
+# Contacts tagged in any of these categories are never treated as prune
+# candidates, even if they're stale. reach_topics is deliberately excluded
+# — matching a one-off post topic doesn't mean someone is generally
+# relevant to keep.
+prune:
+  protect_categories: ["partner", "funder", "industry", "custom"]
+  # A contact becomes a prune candidate once its staleness (see below)
+  # exceeds this many days AND it has no tags in any protect_categories.
+  stale_after_days: 730
+
+staleness:
+  # If we have message data (from Messages.csv), last_message_at is used
+  # as the recency signal in preference to connected_on.
+  # If we only have connected_on, staleness is reported with lower
+  # confidence since a long-connected contact may still be highly engaged.
+  very_stale_after_days: 1460
