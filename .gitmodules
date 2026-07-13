@@ -1,0 +1,3 @@
+[submodule "zenith"]
+	path = zenith
+	url = https://github.com/Intelligent-Internet/zenith.git

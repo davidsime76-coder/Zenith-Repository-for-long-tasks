@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "zenith": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "/home/user/Zenith-Repository-for-long-tasks/zenith/zenith",
+        "zenith-server",
+        "--mode",
+        "orchestrator"
+      ],
+      "env": {
+        "ZENITH_ORCHESTRATOR_PROVIDER": "claude",
+        "ZENITH_WORKER_PROVIDER": "claude",
+        "ZENITH_WORKER_ACP_COMMAND": "claude-agent-acp",
+        "ANTHROPIC_BASE_URL": "https://api.anthropic.com",
+        "MAX_THINKING_TOKENS": "31999"
+      }
+    }
+  }
+}
