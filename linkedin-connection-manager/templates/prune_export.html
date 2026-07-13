@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Export — Connection Manager{% endblock %}
+{% block content %}
+<h1>Export written</h1>
+<div class="card">
+  <p>{{ count }} candidate(s) exported.</p>
+  <p>CSV: <code>{{ csv_path }}</code></p>
+  <p>HTML checklist: <code>{{ html_path }}</code></p>
+</div>
+<p><a href="{{ url_for('prune_view') }}">&larr; Back to prune list</a></p>
+{% endblock %}

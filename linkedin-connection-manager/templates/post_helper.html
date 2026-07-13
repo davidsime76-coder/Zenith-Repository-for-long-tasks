@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Post tagging helper — Connection Manager{% endblock %}
+{% block content %}
+<h1>Who to tag/mention in a post</h1>
+<p class="note">Type the topic or keywords for a post you're about to publish. This ranks
+your active connections by keyword overlap with their company/position &mdash; a starting
+shortlist of people whose mention might genuinely be relevant to them (and, in turn, likely
+to engage and extend your post's reach to their network).</p>
+
+<form method="post">
+  <input type="text" name="topic" style="width: 400px" placeholder="e.g. AI fundraising fintech" value="{{ topic }}">
+  <input type="submit" value="Find people">
+</form>
+
+{% if results %}
+<table>
+<thead><tr><th>Name</th><th>Company</th><th>Position</th><th>Matched on</th><th>Profile</th></tr></thead>
+<tbody>
+{% for c in results %}
+<tr>
+  <td>{{ c.full_name }}</td>
+  <td>{{ c.company }}</td>
+  <td>{{ c.position }}</td>
+  <td>{% for k in c.matched_keywords %}<span class="tag">{{ k }}</span>{% endfor %}</td>
+  <td><a class="profile" href="{{ c.profile_url }}" target="_blank" rel="noopener">Open</a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% endblock %}

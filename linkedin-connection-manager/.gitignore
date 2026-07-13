@@ -1,0 +1,10 @@
+data/
+*.db
+*.sqlite3
+*.csv
+config/relevance_rules.yaml
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Search — Connection Manager{% endblock %}
+{% block content %}
+<h1>Search connections</h1>
+
+<form class="filters" method="get">
+  <input type="text" name="text" placeholder="name / company / position" value="{{ text }}">
+  <input type="text" name="tag" placeholder="exact tag" value="{{ tag }}">
+  <input type="text" name="category" placeholder="category (partner/funder/industry/custom/reach_topics)" value="{{ category }}">
+  <input type="submit" value="Search">
+</form>
+
+<table>
+<thead><tr><th>Name</th><th>Company</th><th>Position</th><th>Connected</th><th>Stale (days)</th><th>Tags</th><th>Profile</th></tr></thead>
+<tbody>
+{% for c in results %}
+<tr>
+  <td>{{ c.full_name }}</td>
+  <td>{{ c.company }}</td>
+  <td>{{ c.position }}</td>
+  <td>{{ c.connected_on }}</td>
+  <td>{{ c.staleness_days if c.staleness_days is not none else '' }}</td>
+  <td>{% for t in c.tags %}<span class="tag">{{ t.name }}</span>{% endfor %}</td>
+  <td><a class="profile" href="{{ c.profile_url }}" target="_blank" rel="noopener">Open</a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<p class="note">{{ results|length }} result(s).</p>
+{% endblock %}

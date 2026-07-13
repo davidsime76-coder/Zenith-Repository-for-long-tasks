@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Connection Manager{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="card">
+  <div class="stat"><span class="n">{{ stats.total_active }}</span><span class="label">Active connections</span></div>
+  <div class="stat"><span class="n">{{ stats.prune_candidates }}</span><span class="label">Prune candidates</span></div>
+  <div class="stat"><span class="n">{{ stats.total_disappeared }}</span><span class="label">Disappeared from last export</span></div>
+  <div class="stat"><span class="n">{{ stats.total_removed }}</span><span class="label">Marked removed by you</span></div>
+</div>
+
+<div class="card">
+  <h3>By category</h3>
+  {% if stats.by_category %}
+    {% for row in stats.by_category %}
+      <span class="tag">{{ row.category }}: {{ row.n }}</span>
+    {% endfor %}
+  {% else %}
+    <p class="note">No tags yet — run a sync first.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Last sync</h3>
+  {% if stats.last_sync %}
+    <p class="note">{{ stats.last_sync.synced_at }} &mdash;
+      {{ stats.last_sync.new_count }} new, {{ stats.last_sync.updated_count }} updated,
+      {{ stats.last_sync.disappeared_count }} disappeared.</p>
+  {% else %}
+    <p class="note">No sync yet. Go to <a href="{{ url_for('sync') }}">Sync data</a> to import your LinkedIn export.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+# Relevance rules for the LinkedIn connection database.
+#
+# Copy this file to relevance_rules.yaml (gitignored, stays local/private)
+# and edit the keyword lists to match your actual professional goals.
+#
+# Matching is case-insensitive substring matching against each contact's
+# Company + Position fields (LinkedIn's connections export does not include
+# a headline/bio, so these two fields are all we have to work with).
+
+categories:
+  # Contacts who look like fits for partnering/collaborating on projects.
+  partner:
+    keywords:
+      - "business development"
+      - "partnerships"
+      - "alliance"
+      - "supply chain"
+      - "operations director"
+    weight: 1.0
+
+  # Contacts who look like potential funders/investors.
+  funder:
+    keywords:
+      - "venture capital"
+      - "investor"
+      - "private equity"
+      - "angel investor"
+      - "fund manager"
+      - "capital partners"
+    weight: 1.0
+
+  # Named industry/sector groups. Add as many as you like.
+  industry:
+    fintech:
+      keywords: ["fintech", "payments", "banking", "financial services"]
+    healthtech:
+      keywords: ["health", "medtech", "biotech", "pharma"]
+    climate:
+      keywords: ["climate", "sustainability", "cleantech", "renewable"]
+
+  # Free-form keyword sets you define yourself for anything not covered above.
+  custom:
+    my_target_list:
+      keywords: []
+
+  # Topic groups used by the "who should I tag in a post about X" helper.
+  # These are matched at query time against whatever topic you type in,
+  # plus pre-tagged here so frequent topics resolve instantly.
+  reach_topics:
+    ai:
+      keywords: ["artificial intelligence", "machine learning", " ai", "data science"]
+    climate:
+      keywords: ["climate", "sustainability", "cleantech", "esg"]
+    fundraising:
+      keywords: ["venture capital", "investor", "fundraising", "private equity"]
+
+# Contacts tagged in any of these categories are never treated as prune
+# candidates, even if they're stale. reach_topics is deliberately excluded
+# by default — matching a one-off post topic doesn't mean someone is
+# generally relevant to keep; add it here yourself if you disagree.
+prune:
+  protect_categories: ["partner", "funder", "industry", "custom"]
+  # A contact becomes a prune candidate once its staleness (see below)
+  # exceeds this many days AND it has no tags in any protect_categories
+  # AND it has no industry/custom tag either.
+  stale_after_days: 730
+
+staleness:
+  # If we have message data (from Messages.csv), last_message_at is used
+  # as the recency signal in preference to connected_on.
+  # If we only have connected_on, staleness is reported with lower
+  # confidence since a long-connected contact may still be highly engaged.
+  very_stale_after_days: 1460

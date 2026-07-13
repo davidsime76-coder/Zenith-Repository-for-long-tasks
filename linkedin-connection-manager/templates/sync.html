@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Sync — Connection Manager{% endblock %}
+{% block content %}
+<h1>Sync data</h1>
+<p class="note">
+  Export your data from LinkedIn: Settings &rarr; Data privacy &rarr; "Get a copy of your data"
+  &rarr; select at least "Connections" (and "Messages" for better staleness accuracy).
+  LinkedIn emails you a download link, usually within a few minutes to 24 hours.
+  Upload the CSV(s) below whenever you have a fresh export &mdash; this is the only manual step.
+</p>
+
+<div class="card">
+<form method="post" enctype="multipart/form-data">
+  <p><label>Connections.csv (required)<br><input type="file" name="connections" accept=".csv" required></label></p>
+  <p><label>Messages.csv (optional, improves accuracy)<br><input type="file" name="messages" accept=".csv"></label></p>
+  <input type="submit" value="Sync now">
+</form>
+</div>
+
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+{% if result %}
+<div class="card">
+  <h3>Sync complete</h3>
+  <p>{{ result.new }} new &middot; {{ result.updated }} updated &middot; {{ result.disappeared }} disappeared &middot; {{ result.total_active }} active total</p>
+  <p>Rescored {{ result.contacts_scanned }} contacts &mdash; {{ result.prune_candidates }} now flagged for pruning.</p>
+  <p><a href="{{ url_for('prune_view') }}">View prune list &rarr;</a></p>
+</div>
+{% endif %}
+{% endblock %}

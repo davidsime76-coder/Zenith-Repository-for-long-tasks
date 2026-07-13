@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Prune list — Connection Manager{% endblock %}
+{% block content %}
+<h1>Prune candidates</h1>
+<p class="note">
+  These are flagged as stale and not tagged in any protected/relevant category (see
+  <code>config/relevance_rules.yaml</code> to tune the criteria). This tool does not
+  remove anything on LinkedIn for you &mdash; open each profile, click "Remove connection"
+  yourself, then check it off below and hit "Mark checked as removed" to keep this
+  database in sync with reality.
+</p>
+
+<p><a href="{{ url_for('prune_export') }}">Export as CSV / static HTML checklist &rarr;</a></p>
+
+<form method="post" action="{{ url_for('prune_mark_removed') }}">
+<table>
+<thead><tr><th></th><th>Name</th><th>Company</th><th>Position</th><th>Connected</th><th>Stale (days)</th><th>Reason</th><th>Profile</th></tr></thead>
+<tbody>
+{% for c in candidates %}
+<tr>
+  <td><input type="checkbox" name="contact_id" value="{{ c.id }}"></td>
+  <td>{{ c.full_name }}</td>
+  <td>{{ c.company }}</td>
+  <td>{{ c.position }}</td>
+  <td>{{ c.connected_on }}</td>
+  <td>{{ c.staleness_days if c.staleness_days is not none else '' }} ({{ c.staleness_confidence }})</td>
+  <td>{{ c.prune_reason }}</td>
+  <td><a class="profile" href="{{ c.profile_url }}" target="_blank" rel="noopener">Open</a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<p><button type="submit">Mark checked as removed</button></p>
+</form>
+<p class="note">{{ candidates|length }} candidate(s).</p>
+{% endblock %}
