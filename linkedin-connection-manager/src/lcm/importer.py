@@ -68,6 +68,15 @@ def parse_connections_csv(path: Path) -> list[dict]:
     return rows
 
 
+def _parse_message_date(value: str):
+    """Messages.csv timestamps look like '2025-12-04 21:56:07 UTC' — take
+    just the date portion and reuse the same date formats as Connections.csv."""
+    value = (value or "").strip()
+    if not value:
+        return None
+    return _parse_date(value.split(" ")[0])
+
+
 def parse_messages_csv(path: Path) -> dict:
     """Return {profile_url_or_lower_name: {last_message_at, message_count, last_message_direction}}."""
     raw = Path(path).read_text(encoding="utf-8-sig", errors="replace")
@@ -104,14 +113,14 @@ def parse_messages_csv(path: Path) -> dict:
             existing["message_count"] += 1
 
     for r in reader:
-        when = _parse_date(r.get(date_col, "")) or ""
+        when = _parse_message_date(r.get(date_col, "")) or ""
         if from_url_col and r.get(from_url_col):
             _touch(r[from_url_col].rstrip("/"), when, "received")
         elif from_col and r.get(from_col):
             _touch(r[from_col], when, "received")
 
         if to_url_col and r.get(to_url_col):
-            for u in r[to_url_col].split(";"):
+            for u in r[to_url_col].split(","):
                 _touch(u.rstrip("/"), when, "sent")
         elif to_col and r.get(to_col):
             _touch(r[to_col], when, "sent")

@@ -75,8 +75,9 @@ def create_app():
     @app.route("/prune")
     def prune_view():
         conn = get_conn()
-        candidates = prune.generate(conn, limit=1000)
-        return render_template("prune.html", candidates=candidates)
+        confidence = request.args.get("confidence") or None
+        candidates = prune.generate(conn, limit=1000, confidence=confidence)
+        return render_template("prune.html", candidates=candidates, confidence=confidence or "")
 
     @app.route("/prune/mark-removed", methods=["POST"])
     def prune_mark_removed():
@@ -89,7 +90,8 @@ def create_app():
     @app.route("/prune/export")
     def prune_export():
         conn = get_conn()
-        candidates = prune.generate(conn, limit=1000)
+        confidence = request.args.get("confidence") or None
+        candidates = prune.generate(conn, limit=30000, confidence=confidence)
         csv_path = prune.write_csv(candidates, PROJECT_ROOT / "data" / "prune_candidates.csv")
         html_path = prune.write_html_checklist(candidates, PROJECT_ROOT / "data" / "prune_candidates.html")
         return render_template("prune_export.html", csv_path=csv_path, html_path=html_path, count=len(candidates))

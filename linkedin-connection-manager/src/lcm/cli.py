@@ -4,7 +4,7 @@
     python -m lcm.cli sync --connections Connections.csv [--messages Messages.csv]
     python -m lcm.cli stats
     python -m lcm.cli query --tag funder --text fintech
-    python -m lcm.cli prune-list [--limit 500]
+    python -m lcm.cli prune-list [--limit 500] [--confidence high|low]
     python -m lcm.cli tag-for-post "topic keywords here"
     python -m lcm.cli mark --id 42 --status removed
 """
@@ -53,7 +53,7 @@ def cmd_query(args):
     conn = db.get_connection()
     results = query.search_contacts(
         conn, text=args.text, tag=args.tag, category=args.category,
-        prune_only=args.prune_only, limit=args.limit,
+        prune_only=args.prune_only, confidence=args.confidence, limit=args.limit,
     )
     for c in results:
         tags = ", ".join(f"{t['category']}:{t['name']}" for t in query.contact_tags(conn, c["id"]))
@@ -64,7 +64,7 @@ def cmd_query(args):
 
 def cmd_prune_list(args):
     conn = db.get_connection()
-    candidates = prune.generate(conn, limit=args.limit)
+    candidates = prune.generate(conn, limit=args.limit, confidence=args.confidence)
     csv_path = prune.write_csv(candidates, DEFAULT_PRUNE_CSV)
     html_path = prune.write_html_checklist(candidates, DEFAULT_PRUNE_HTML)
     print(f"{len(candidates)} prune candidates.")
@@ -105,11 +105,17 @@ def main():
     p.add_argument("--tag", help="Exact tag name")
     p.add_argument("--category", help="Tag category: partner/funder/industry/custom/reach_topics")
     p.add_argument("--prune-only", action="store_true")
+    p.add_argument("--confidence", choices=["high", "low"],
+                    help="Filter by staleness confidence: high = based on real message history, "
+                         "low = based only on connection date (no message data)")
     p.add_argument("--limit", type=int, default=200)
     p.set_defaults(func=cmd_query)
 
     p = sub.add_parser("prune-list", help="Generate the prioritized removal checklist")
     p.add_argument("--limit", type=int, default=500)
+    p.add_argument("--confidence", choices=["high", "low"],
+                    help="Filter by staleness confidence: high = based on real message history, "
+                         "low = based only on connection date (no message data)")
     p.set_defaults(func=cmd_prune_list)
 
     p = sub.add_parser("tag-for-post", help="Find people relevant to tag/mention for a post topic")
