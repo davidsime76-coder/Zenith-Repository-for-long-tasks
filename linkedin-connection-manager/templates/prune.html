@@ -10,7 +10,18 @@
   database in sync with reality.
 </p>
 
-<p><a href="{{ url_for('prune_export') }}">Export as CSV / static HTML checklist &rarr;</a></p>
+<p><a href="{{ url_for('prune_export', confidence=confidence) }}">Export as CSV / static HTML checklist &rarr;</a></p>
+
+<p class="note">
+  Filter by staleness confidence &mdash; <strong>high</strong> means based on real message
+  history (you messaged them, then went quiet: safest to prune first), <strong>low</strong>
+  means based only on connection date with no message data (skim before removing):
+  {% if not confidence %}<strong>all</strong>{% else %}<a href="{{ url_for('prune_view') }}">all</a>{% endif %}
+  &middot;
+  {% if confidence == 'high' %}<strong>high confidence</strong>{% else %}<a href="{{ url_for('prune_view', confidence='high') }}">high confidence</a>{% endif %}
+  &middot;
+  {% if confidence == 'low' %}<strong>low confidence</strong>{% else %}<a href="{{ url_for('prune_view', confidence='low') }}">low confidence</a>{% endif %}
+</p>
 
 <form method="post" action="{{ url_for('prune_mark_removed') }}">
 <table>

@@ -7,8 +7,10 @@ from pathlib import Path
 from . import query as q
 
 
-def generate(conn, limit: int = 500) -> list[dict]:
-    candidates = q.search_contacts(conn, status="active", prune_only=True, limit=limit)
+def generate(conn, limit: int = 500, confidence: str | None = None) -> list[dict]:
+    candidates = q.search_contacts(
+        conn, status="active", prune_only=True, confidence=confidence, limit=limit
+    )
     for c in candidates:
         c["tags"] = ", ".join(t["name"] for t in q.contact_tags(conn, c["id"]))
     return candidates

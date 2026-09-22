@@ -8,6 +8,7 @@ def search_contacts(
     category: str | None = None,
     status: str = "active",
     prune_only: bool = False,
+    confidence: str | None = None,
     limit: int = 200,
 ) -> list[dict]:
     sql = [
@@ -35,6 +36,10 @@ def search_contacts(
 
     if prune_only:
         sql.append("AND c.prune_candidate = 1")
+
+    if confidence:
+        sql.append("AND c.staleness_confidence = ?")
+        params.append(confidence.lower())
 
     sql.append("ORDER BY (c.staleness_days IS NULL), c.staleness_days DESC LIMIT ?")
     params.append(limit)
